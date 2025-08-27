@@ -296,14 +296,7 @@ impl Processable for AaveExtractor {
                     .get(&token_base_state.data.user_state.buckets.inner.handle)
                 {
                     Some(items) => items,
-                    None => {
-                        return Err(ProcessorError::ProcessError {
-                            message: format!(
-                                "No write table items found for token base state: {:?}",
-                                token_base_state
-                            ),
-                        })
-                    }
+                    None => return Ok(()),
                 };
 
                 for item in items.values() {
