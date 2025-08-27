@@ -7,7 +7,11 @@ use crate::{
 };
 use anyhow::Result;
 use aptos_indexer_processor_sdk::{
-    aptos_indexer_transaction_stream::TransactionStreamConfig,
+    aptos_indexer_transaction_stream::{
+        BooleanTransactionFilter, EventFilterBuilder, MoveStructTagFilterBuilder,
+        TransactionRootFilterBuilder, TransactionStreamConfig,
+    },
+    aptos_protos::transaction::v1::transaction::TransactionType,
     builder::ProcessorBuilder,
     common_steps::{
         TransactionStreamStep, VersionTrackerStep, DEFAULT_UPDATE_PROCESSOR_STATUS_SECS,
@@ -95,8 +99,24 @@ impl ProcessorTrait for AaveProcessor {
         };
         let channel_size = processor_config.channel_size;
 
+        let tag_filter = MoveStructTagFilterBuilder::default()
+            .address(processor_config.aave_pool.clone())
+            .build()?;
+
+        let addr_filter = EventFilterBuilder::default()
+            .struct_type(tag_filter)
+            .build()?;
+
+        let tx_filter = TransactionRootFilterBuilder::default()
+            .success(true)
+            .txn_type(TransactionType::User)
+            .build()?;
+
+        let filter = BooleanTransactionFilter::from(tx_filter).and(addr_filter);
+
         let transaction_stream = TransactionStreamStep::new(TransactionStreamConfig {
             starting_version: Some(starting_version),
+            transaction_filter: Some(filter),
             ..self.config.transaction_stream.clone()
         })
         .await?;
