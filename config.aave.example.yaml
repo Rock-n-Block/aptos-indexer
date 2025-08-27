@@ -1,0 +1,16 @@
+health_check_port: 8085
+server_config:
+  transaction_stream:
+    indexer_grpc_data_service_address: https://grpc.mainnet.aptoslabs.com:443
+    auth_token: aptoslabs_...
+    request_name_header: aave_processor
+    starting_version: 2886143084
+  node_api:
+    api_address: https://api.mainnet.aptoslabs.com
+    auth_token: aptoslabs_...
+  db:
+    postgres_connection_string: postgresql://postgres:@localhost:5432/postgres
+  processor:
+    type: aave_processor
+    aave_pool: "0x39ddcd9e1a39fa14f25e3f9ec8a86074d05cc0881cbf667df8a6ee70942016fb"
+
