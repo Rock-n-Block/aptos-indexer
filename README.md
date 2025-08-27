@@ -1,6 +1,6 @@
 # Aptos Indexer
 
-This project is an Aptos blockchain indexer powered by the Aptos Indexer SDK.
+This project is an Aptos indexer, powered by [Indexer SDK](https://aptos.dev/build/indexer/indexer-sdk).
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ To calculate a user's debt within a reserve:
 
 To calculate the total debt within a reserve:
 1. Fetch the reserve's V token total supply from the `token_scaled_supply` table, `supply` column.
-2. Fetch the reserve borrow index from the `reserve` table, `borrow_index` column. For greater accuracy, you can alternatively fetch the `0x...::pool::ReserveData` resource from the network.
+2. Fetch the reserve borrow index from the `reserve` table, `borrow_index` column. For greater accuracy, you can alternatively fetch the `0x39ddcd9e1a39fa14f25e3f9ec8a86074d05cc0881cbf667df8a6ee70942016fb::pool::ReserveData` resource from the network.
 3. Calculate reserve debt: (reserve's V token total supply) * (reserve borrow index) / 1e27
 
 
