@@ -109,7 +109,7 @@ impl ProcessorTrait for AaveProcessor {
             reserve_resolver,
             node_api,
         );
-        let storer = AaveStorer::new(self.db_pool.clone(), processor_config.clone());
+        let storer = AaveStorer::new(self.db_pool.clone(), self.config.db.clone());
         let version_tracker: VersionTrackerStep<(), PostgresProcessorStatusSaver> =
             VersionTrackerStep::new(
                 PostgresProcessorStatusSaver::new(self.name(), self.db_pool.clone()),

@@ -3,7 +3,7 @@ use crate::processors::aave::queries::{
     insert_token_scaled_balances_query, insert_token_scaled_supplies_query,
 };
 use crate::{
-    config::processor::AaveProcessorConfig,
+    config::db::DbConfig,
     processors::aave::model::{
         LiquidityChange, Reserve, TokenMetadata, TokenScaledBalance, TokenScaledSupply,
     },
@@ -22,14 +22,14 @@ where
     Self: Sized + Send + 'static,
 {
     conn_pool: ArcDbPool,
-    processor_config: AaveProcessorConfig,
+    db_config: DbConfig,
 }
 
 impl AaveStorer {
-    pub fn new(conn_pool: ArcDbPool, processor_config: AaveProcessorConfig) -> Self {
+    pub fn new(conn_pool: ArcDbPool, db_config: DbConfig) -> Self {
         Self {
             conn_pool,
-            processor_config,
+            db_config,
         }
     }
 }
@@ -68,35 +68,35 @@ impl Processable for AaveStorer {
             self.conn_pool.clone(),
             insert_token_metadatas_query,
             &token_metadatas,
-            self.processor_config.chunk_size,
+            self.db_config.db_insert_chunk_size,
         );
 
         let reserves_insert = execute_in_chunks(
             self.conn_pool.clone(),
             insert_reserves_query,
             &reserves,
-            self.processor_config.chunk_size,
+            self.db_config.db_insert_chunk_size,
         );
 
         let token_scaled_supplies_insert = execute_in_chunks(
             self.conn_pool.clone(),
             insert_token_scaled_supplies_query,
             &token_scaled_supplies,
-            self.processor_config.chunk_size,
+            self.db_config.db_insert_chunk_size,
         );
 
         let token_scaled_balances_insert = execute_in_chunks(
             self.conn_pool.clone(),
             insert_token_scaled_balances_query,
             &token_scaled_balances,
-            self.processor_config.chunk_size,
+            self.db_config.db_insert_chunk_size,
         );
 
         let liquidity_changes_insert = execute_in_chunks(
             self.conn_pool.clone(),
             insert_liquidity_changes_query,
             &liquidity_changes,
-            self.processor_config.chunk_size,
+            self.db_config.db_insert_chunk_size,
         );
 
         let (

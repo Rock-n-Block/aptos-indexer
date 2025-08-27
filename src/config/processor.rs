@@ -33,8 +33,6 @@ pub struct AaveProcessorConfig {
     // Size of channel between steps
     #[serde(default = "AaveProcessorConfig::default_channel_size")]
     pub channel_size: usize,
-    // Number of rows to insert, per chunk
-    pub chunk_size: usize,
     // Aave Pool address, 0x-prefixed
     pub aave_pool: String,
 }
